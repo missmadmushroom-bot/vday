@@ -85,7 +85,7 @@
 <body>
 
 <!-- 🎵 Background Music -->
-<audio id="bgMusic" loop>
+<audio id="bgMusic" loop playsinline>
     <source src="smooth-operator.mp3" type="audio/mpeg">
 </audio>
 
@@ -135,11 +135,18 @@
 let musicStarted = false;
 
 function playMusic() {
+    const music = document.getElementById("bgMusic");
+
     if (!musicStarted) {
-        const music = document.getElementById("bgMusic");
-        music.volume = 0.35; // soft background level
-        music.play();
-        musicStarted = true;
+        music.muted = false;   // important for mobile
+        music.volume = 1.0;    // set AFTER play
+        music.play().then(() => {
+            music.volume = 0.35; // fade down
+            musicStarted = true;
+        }).catch(() => {
+            // mobile blocked it — user must tap again
+            showSoundButton();
+        });
     }
 }
 
@@ -164,3 +171,4 @@ function noAnswer() {
 
 </body>
 </html>
+
