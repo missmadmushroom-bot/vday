@@ -68,6 +68,14 @@
         font-size: 42px;
         animation: pulse 1.2s infinite;
     }
+	
+	#soundBtn {
+        background: #222;
+        border: 1px solid #ff0033;
+        color: #ff0033;
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
 
     @keyframes pulse {
         0% { transform: scale(1); }
@@ -79,6 +87,13 @@
         from { opacity: 0; transform: translateY(20px); }
         to { opacity: 1; transform: translateY(0); }
     }
+	#soundBtn {
+    background: #333;
+    border: 1px solid #ff0033;
+    color: #ff0033;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
 </style>
 </head>
 
@@ -90,7 +105,10 @@
 </audio>
 
 <div class="card">
-
+<!-- Mobile fallback -->
+    <button id="soundBtn" class="hidden" onclick="playMusic()">
+        🔊 Tap to enable sound
+    </button>
     <!-- STEP 1 -->
     <div id="step1">
         <div class="emoji">🏎️🌹</div>
@@ -104,6 +122,7 @@
 
     <!-- STEP 2 -->
     <div id="step2" class="hidden">
+	
         <h2>Race Engineer Update 📻</h2>
         <p>
             You’ve been leading the championship —  
@@ -118,7 +137,7 @@
         <h2>Question from the Pit Wall</h2>
         <p>
             Will you accept this rose  
-            and stay in P1?
+            and stay in P1 of my life?
         </p>
 
         <div class="btn-row">
@@ -138,16 +157,21 @@ function playMusic() {
     const music = document.getElementById("bgMusic");
 
     if (!musicStarted) {
-        music.muted = false;   // important for mobile
-        music.volume = 1.0;    // set AFTER play
         music.play().then(() => {
-            music.volume = 0.35; // fade down
+            music.volume = 0.35;
             musicStarted = true;
         }).catch(() => {
-            // mobile blocked it — user must tap again
-            showSoundButton();
+            document.getElementById("soundBtn").classList.remove("hidden");
         });
     }
+}
+
+function showSoundButton() {
+    document.getElementById("soundBtn").classList.remove("hidden");
+}
+
+function showSoundButton() {
+    document.getElementById("soundBtn").classList.remove("hidden");
 }
 
 function nextStep(step) {
@@ -171,5 +195,3 @@ function noAnswer() {
 
 </body>
 </html>
-
-
