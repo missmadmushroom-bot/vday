@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rose Day – Pole Position 🌹🏎️</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+    }
+
+    .card {
+        background: #111;
+        width: 380px;
+        padding: 30px;
+        border-radius: 18px;
+        text-align: center;
+        box-shadow: 0 15px 40px rgba(255, 0, 0, 0.25);
+        border: 2px solid #ff0033;
+        animation: fadeIn 0.6s ease;
+    }
+
+    h1, h2 {
+        color: #ff0033;
+    }
+
+    p {
+        font-size: 18px;
+        color: #ddd;
+        line-height: 1.5;
+    }
+
+    button {
+        background: #ff0033;
+        color: white;
+        border: none;
+        padding: 12px 22px;
+        border-radius: 30px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 22px;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #e6002d;
+        transform: scale(1.05);
+    }
+
+    .btn-row {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 22px;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .emoji {
+        font-size: 42px;
+        animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+        100% { transform: scale(1); }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Background Music -->
+<audio id="bgMusic" loop>
+    <source src="smooth-operator.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+
+    <!-- STEP 1 -->
+    <div id="step1">
+        <div class="emoji">🏎️🌹</div>
+        <h1>Happy Rose Day</h1>
+        <p>
+            This isn’t just a rose…  
+            it’s a limited-edition, race-winning rose.
+        </p>
+        <button onclick="playMusic(); nextStep(2)">Start the Lap 🏁</button>
+    </div>
+
+    <!-- STEP 2 -->
+    <div id="step2" class="hidden">
+        <h2>Race Engineer Update 📻</h2>
+        <p>
+            You’ve been leading the championship —  
+            smooth driving, no drama, just solid pace.
+        </p>
+        <button onclick="nextStep(3)">Final Lap 😏</button>
+    </div>
+
+    <!-- STEP 3 -->
+    <div id="step3" class="hidden">
+        <div class="emoji">🌹🏆</div>
+        <h2>Question from the Pit Wall</h2>
+        <p>
+            Will you accept this rose  
+            and stay in P1 of my life?
+        </p>
+
+        <div class="btn-row">
+            <button onclick="yesAnswer()">Yes 🥇</button>
+            <button onclick="noAnswer()">No 🚫</button>
+        </div>
+
+        <p id="response" style="margin-top:22px;"></p>
+    </div>
+
+</div>
+
+<script>
+let musicStarted = false;
+
+function playMusic() {
+    if (!musicStarted) {
+        const music = document.getElementById("bgMusic");
+        music.volume = 0.35; // soft background level
+        music.play();
+        musicStarted = true;
+    }
+}
+
+function nextStep(step) {
+    document.getElementById("step1").classList.add("hidden");
+    document.getElementById("step2").classList.add("hidden");
+    document.getElementById("step3").classList.add("hidden");
+
+    document.getElementById("step" + step).classList.remove("hidden");
+}
+
+function yesAnswer() {
+    document.getElementById("response").innerHTML =
+        "HECK YES 🏆 Rose accepted. Status upgraded to WORLD CHAMPION 🌹";
+}
+
+function noAnswer() {
+    document.getElementById("response").innerHTML =
+        "Invalid input ❌ Race control says: TRY AGAIN 😏🌹";
+}
+</script>
+
+</body>
+</html>
